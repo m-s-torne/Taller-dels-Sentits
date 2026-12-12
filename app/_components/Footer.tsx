@@ -86,6 +86,21 @@ const Footer = () => {
         </ul>
       </nav>
     </div>
+    {/* ponytail: crèdit d'autor pactat amb la titular; sense JSON-LD de matriu (web de client) */}
+    {/* pr-20 en mòbil: deixa lliure la columna dels botons flotants (fixed right-6, 56 px) */}
+    <p className="max-w-7xl mx-auto mt-6 pr-20 md:pr-0 flex items-center justify-center gap-2 text-[11px] text-lilac/70!">
+      Disseny i desenvolupament:
+      <a
+        className="inline-flex items-center gap-2 min-h-11 text-lilac! hover:text-shakespeare! transition-colors duration-200"
+        href="https://www.leotauro.com"
+        target="_blank"
+        rel="noopener"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- SVG estàtic: next/image no aporta res */}
+        <img src="/brands/leotauro.svg" alt="" width={28} height={28} className="block" />
+        Leotauro
+      </a>
+    </p>
   </footer>
   );
 };
