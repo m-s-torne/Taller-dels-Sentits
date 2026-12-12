@@ -25,7 +25,7 @@
   --font-georgia: Georgia, serif;
 }
 
-/* Playfair Display se carga desde Google Fonts vía Next.js */
+/* Playfair Display i Inter: auto-allotjades amb next/font/local (app/layout.tsx) */
 
 /* Inter se carga desde Google Fonts vía Next.js */
 

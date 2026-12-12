@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster } from 'react-hot-toast';
-import { Playfair_Display, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import "./globals.css";
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
@@ -8,21 +8,28 @@ import FloatingContactButtons from "./_components/ui/FloatingContactButtons";
 import { siteConfig } from "./_lib/siteConfig";
 import { StructuredData } from "./_components/StructuredData";
 
+// Fonts auto-allotjades (woff2 de @fontsource, subset latin, OFL): next/font/google
+// les descarrega en temps de build i ha tombat el desplegament a Vercel dues vegades.
 // Playfair nomes s'aplica a h1-h6. Els titulars fan servir font-light (300) via
 // SectionHeading i font-bold (700) a les pagines legals; 500 i 600 no s'usen en
 // cap encapcalament, i no hi ha cap h1-h6 en cursiva (les cites son <p>, Inter).
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  style: ['normal'],
+const playfair = localFont({
+  src: [
+    { path: './_assets/fonts/playfair-display-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './_assets/fonts/playfair-display-latin-700-normal.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-playfair',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './_assets/fonts/inter-latin-wght-normal.woff2',
+  weight: '100 900',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
 });
 
 export const metadata: Metadata = {
@@ -84,8 +91,8 @@ export default function RootLayout({
   return (
     <html lang="ca">
       <head>
-        {/* Sense preconnect a fonts.gstatic.com: next/font/google auto-allotja
-            les fonts al nostre domini en temps de build, mai s'hi connecta.
+        {/* Sense preconnect a fonts.gstatic.com: les fonts son locals (next/font/local)
+            i se serveixen des del nostre domini; mai ens hi connectem.
             PageSpeed el marcava com "preconnexio no utilitzada". */}
         <StructuredData />
       </head>
