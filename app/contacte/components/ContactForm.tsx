@@ -2,7 +2,8 @@
 import { useRef, useState } from 'react';
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { useContactForm } from '../hooks/useContactForm';
-import { siteConfig } from '@/app/_lib/siteConfig';
+import { siteConfig, phoneHref, phoneDisplay } from '@/app/_lib/siteConfig';
+import { PhoneIcon } from '@/app/_components/ui/PhoneIcon';
 import { BasicInformation } from './BasicInformation';
 import { ServiceTypeSelector } from './ServiceTypeSelector';
 import { ServiceSpecificFields } from './ServiceSpecificFields';
@@ -39,6 +40,20 @@ export const ContactForm = () => {
     return (
         <main className="bg-lilac">
             <form onSubmit={handleFormSubmitWrapped} className="max-w-2xl mx-auto pt-25 p-6 space-y-6">
+                {/* Alternativa al formulari: trucar directament */}
+                <section className="flex flex-col items-center gap-2 rounded-xl border border-shakespeare bg-white px-4 py-3 text-center">
+                    <h2 className="text-base">Prefereixes parlar per telèfon?</h2>
+                    <a
+                        href={phoneHref}
+                        aria-label={`Truca'ns al ${phoneDisplay}`}
+                        className="flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-shakespeare px-5 py-2 text-white! transition-colors hover:bg-jacarta"
+                    >
+                        <PhoneIcon className="h-5 w-5 shrink-0" />
+                        <span className="text-sm">Truca&apos;ns:</span>
+                        <span className="text-lg font-semibold leading-none whitespace-nowrap">{phoneDisplay}</span>
+                    </a>
+                </section>
+
                 {/* Basic Information Section */}
                 <BasicInformation formData={formData} updateField={updateField} errors={errors} markFieldAsTouched={markFieldAsTouched} />
 
@@ -102,7 +117,9 @@ export const ContactForm = () => {
                         No s&apos;ha pogut completar la verificació de seguretat. Recarrega la pàgina o
                         escriu-nos directament a{' '}
                         <a href={`mailto:${siteConfig.contactEmail}`} className="underline">{siteConfig.contactEmail}</a>
-                        {' '}o per{' '}
+                        , truca&apos;ns al{' '}
+                        <a href={phoneHref} className="underline whitespace-nowrap">{phoneDisplay}</a>
+                        {' '}o escriu per{' '}
                         <a href={`https://wa.me/${siteConfig.contactPhoneWa}`} target="_blank" rel="noopener noreferrer" className="underline">WhatsApp</a>.
                     </p>
                 )}

@@ -5,6 +5,8 @@ import { DropDown } from "./ui/DropDown";
 import { servicesMenu } from "../_lib/servicesMenu";
 import { useIsActive } from "../_hooks/useIsActive";
 import { AnimatePresence } from "motion/react";
+import { phoneHref, phoneDisplay } from "../_lib/siteConfig";
+import { PhoneIcon } from "./ui/PhoneIcon";
 import { useFooterDropdown } from "../_hooks/useFooterDropDown";
 
 const Footer = () => {
@@ -22,6 +24,14 @@ const Footer = () => {
 
   return (
   <footer ref={footerRef} className="bg-jacarta py-8 px-4 sm:px-6 md:px-10 overflow-x-hidden">
+    {/* pr-20 en mòbil: no queda sota la pila de botons flotants */}
+    <a
+      href={phoneHref}
+      className="mb-6 pr-20 md:pr-0 flex min-h-11 items-center justify-center gap-2 text-base text-lilac! hover:text-shakespeare! transition-colors duration-200"
+    >
+      <PhoneIcon className="h-5 w-5" />
+      Truca&apos;ns: <span className="font-semibold underline whitespace-nowrap">{phoneDisplay}</span>
+    </a>
     <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
       {/* Legal Links */}
       <div className="flex gap-4 text-xs">

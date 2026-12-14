@@ -6,6 +6,8 @@ import { useHeader } from '@/app/_hooks/useHeader';
 import { useIsActive } from '@/app/_hooks/useIsActive';
 import { DropDown } from './ui/DropDown';
 import { servicesMenu } from '@/app/_lib/servicesMenu';
+import { phoneHref, phoneDisplay } from '@/app/_lib/siteConfig';
+import { PhoneIcon } from './ui/PhoneIcon';
 
 interface HeaderProps {
   logoImg: string;
@@ -86,6 +88,14 @@ const Header = ({ logoImg }: HeaderProps) => {
               </Link>
             </li>
           </ul>
+          <a
+            href={phoneHref}
+            className="flex items-center gap-1.5 text-sm font-semibold text-shakespeare! hover:text-jacarta! whitespace-nowrap transition-colors duration-200"
+            aria-label={`Trucar al ${phoneDisplay}`}
+          >
+            <PhoneIcon className="h-4 w-4" />
+            {phoneDisplay}
+          </a>
           <Link href="/contacte">
             <ButtonComponent
               text="CONTACTA"
@@ -184,6 +194,13 @@ const Header = ({ logoImg }: HeaderProps) => {
               >
                 <ButtonComponent text="CONTACTA" />
               </Link>
+              <a
+                href={phoneHref}
+                className="flex min-h-11 items-center gap-2 text-lg text-shakespeare!"
+              >
+                <PhoneIcon className="h-6 w-6" />
+                Truca&apos;ns: <span className="font-semibold whitespace-nowrap">{phoneDisplay}</span>
+              </a>
             </nav>
           </motion.header>
         )}
