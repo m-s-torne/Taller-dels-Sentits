@@ -1,3 +1,5 @@
+import { toTelHref, toPhoneDisplay } from './phone';
+
 const resolvedEnv = {
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_OWNER_NAME: process.env.NEXT_PUBLIC_OWNER_NAME,
@@ -37,6 +39,9 @@ export const siteConfig = {
   businessStreet: process.env.NEXT_PUBLIC_BUSINESS_STREET,
   businessPostalCode: process.env.NEXT_PUBLIC_BUSINESS_POSTAL_CODE,
 };
+
+export const phoneHref = toTelHref(siteConfig.contactPhone);
+export const phoneDisplay = toPhoneDisplay(siteConfig.contactPhone);
 
 /* Adreça completa per als textos legals (avis legal, privacitat), que han
    d'identificar el domicili amb carrer i codi postal. Si les variables

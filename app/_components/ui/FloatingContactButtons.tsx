@@ -3,7 +3,8 @@
 import { motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import Link from 'next/link';
-import { siteConfig } from '@/app/_lib/siteConfig';
+import { siteConfig, phoneHref, phoneDisplay } from '@/app/_lib/siteConfig';
+import { PhoneIcon } from './PhoneIcon';
 
 const containerVariants: Variants = {
   hidden: {},
@@ -32,6 +33,18 @@ export default function FloatingContactButtons() {
       initial="hidden"
       animate="visible"
     >
+      {/* Trucada: mateix estil que WhatsApp i correu.
+          Només en mòbil: des d'un ordinador no es pot trucar (el número ja surt a la capçalera). */}
+      <motion.div variants={itemVariants} className="md:hidden">
+        <a
+          href={phoneHref}
+          className="flex border-3 border-shakespeare h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg transition-transform hover:scale-110 hover:shadow-xl"
+          aria-label={`Trucar al ${phoneDisplay}`}
+        >
+          <PhoneIcon className="h-7 w-7 text-shakespeare" />
+        </a>
+      </motion.div>
+
       {/* WhatsApp Button */}
       <motion.div variants={itemVariants}>
         <Link
