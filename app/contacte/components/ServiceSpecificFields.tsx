@@ -79,7 +79,7 @@ const ArtperdinsFields = ({ formData, updateField }: ServiceSpecificFieldsProps)
 };
 
 // Sub-componente: Formació per a alumnes (centre educatiu)
-const AlumnesFields = ({ formData, updateField, errors }: ServiceSpecificFieldsProps) => {
+const AlumnesFields = ({ formData, updateField }: ServiceSpecificFieldsProps) => {
   const getCourseOptions = () => {
     if (!formData.educationStage) {
       return [{ value: '', label: 'Selecciona primer una etapa educativa' }];

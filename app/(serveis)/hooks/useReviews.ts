@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 interface Review {
     review: string;
@@ -21,22 +21,23 @@ export const useReviews = (reviews: Review[]) => {
         setTransitionCount(prev => prev + 1);
     };
 
-    const handleNext = () => {
+    const reviewCount = validReviews.length;
+    const handleNext = useCallback(() => {
         setDirection(1);
-        setCurrentIndex((prev) => (prev === validReviews.length - 1 ? 0 : prev + 1));
+        setCurrentIndex((prev) => (prev === reviewCount - 1 ? 0 : prev + 1));
         setTransitionCount(prev => prev + 1);
-    };
+    }, [reviewCount]);
 
     // Auto-play cada 30 segundos
     useEffect(() => {
-        if (validReviews.length <= 1) return;
+        if (reviewCount <= 1) return;
 
         const interval = setInterval(() => {
             handleNext();
         }, 30000);
 
         return () => clearInterval(interval);
-    }, [currentIndex, validReviews.length]);
+    }, [currentIndex, reviewCount, handleNext]);
 
     const mobileReview = validReviews[currentIndex];
 

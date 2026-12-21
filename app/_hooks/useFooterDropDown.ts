@@ -44,15 +44,16 @@ export const useFooterDropdown = ({
             { threshold: 0.1 }
         );
 
-        if (footerRef.current) {
-            observer.observe(footerRef.current);
+        const footer = footerRef.current;
+        if (footer) {
+            observer.observe(footer);
         }
 
         window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => {
-            if (footerRef.current) {
-                observer.unobserve(footerRef.current);
+            if (footer) {
+                observer.unobserve(footer);
             }
             window.removeEventListener('scroll', handleScroll);
         };
