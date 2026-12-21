@@ -1,6 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import type { ContactFormData } from '@/app/contacte/types/form.types';
-import { baseValidForm } from './_fixtures';
 
 describe('fallback mechanism', () => {
   it('FB1 — documents fallback behavior when Resend fails', async () => {

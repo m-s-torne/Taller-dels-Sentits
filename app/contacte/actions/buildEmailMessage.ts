@@ -1,7 +1,7 @@
 "use server"
 import { escapeHtml } from './escapeHtml';
 import type { ContactFormData } from '@/app/contacte/types/form.types';
-import { getCentreSubtypeLabel, getEntityTypeLabel, getServiceDescription } from '@/app/contacte/lib/serviceLabels';
+import { getCentreSubtypeLabel, getServiceDescription } from '@/app/contacte/lib/serviceLabels';
 import { siteConfig } from '@/app/_lib/siteConfig';
 
 export const buildEmailMessage = async (data: ContactFormData): Promise<string> => {
@@ -50,7 +50,7 @@ export const buildEmailMessage = async (data: ContactFormData): Promise<string> 
     lilac: '#fffaf6',
   };
 
-  let html = `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="ca">
 <head>
   <meta charset="utf-8" />
